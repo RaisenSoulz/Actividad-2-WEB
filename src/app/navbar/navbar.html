@@ -1,0 +1,101 @@
+<nav class="navbar navbar-expand navbar-dark nav-pro shadow-sm">
+  <div class="container">
+    <!-- Título -->
+    <a class="navbar-brand fw-bold" href="#" (click)="$event.preventDefault()">
+      Hallowenst
+    </a>
+
+    <!-- MENÚ HORIZONTAL -->
+    <ul class="navbar-nav ms-auto align-items-center flex-row gap-2">
+
+      <!-- Links principales con *ngFor -->
+      <li class="nav-item" *ngFor="let link of mainLinks">
+        <a
+          class="nav-link px-3"
+          href="#"
+          (click)="$event.preventDefault(); setActive(link)"
+          [class.active]="active === link"
+        >
+          {{ link }}
+        </a>
+      </li>
+
+      <!-- Dropdown -->
+      <li class="nav-item dropdown">
+        <a
+          class="nav-link dropdown-toggle px-3"
+          href="#"
+          role="button"
+          data-bs-toggle="dropdown"
+          (click)="$event.preventDefault()"
+          [class.active]="active === dropdownLabel"
+        >
+          {{ dropdownLabel }}
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end dropdown-pro">
+          <!-- Items con *ngFor + *ngIf (divider) -->
+          <ng-container *ngFor="let item of filteredDropdown">
+            <li *ngIf="item.divider; else normalItem">
+              <hr class="dropdown-divider" />
+            </li>
+
+            <ng-template #normalItem>
+              <li>
+                <a
+                  class="dropdown-item"
+                  href="#"
+                  (click)="$event.preventDefault(); setActive(item.label)"
+                >
+                  {{ item.label }}
+                </a>
+              </li>
+            </ng-template>
+          </ng-container>
+
+          <!-- Mensaje si no hay resultados -->
+          <li *ngIf="filteredDropdown.length === 0">
+            <span class="dropdown-item-text text-warning">
+              No hay resultados
+            </span>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Buscador (two-way binding) -->
+      <li class="nav-item ms-2">
+        <input
+          class="form-control form-control-sm search"
+          type="search"
+          placeholder="Buscar en guías..."
+          [(ngModel)]="search"
+          name="search"
+        />
+      </li>
+
+      <!-- Login (event binding + *ngIf) -->
+      <li class="nav-item ms-2">
+        <button class="btn btn-sm btn-outline-light btn-pill" (click)="toggleLogin()">
+          {{ logged ? 'Logout' : 'Login' }}
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Barra inferior con directiva *ngIf -->
+<div class="statusbar">
+  <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <small>
+      Activo: <span class="fw-semibold">{{ active }}</span>
+    </small>
+
+    <small *ngIf="logged; else guest" class="text-success">
+      Conectado
+    </small>
+
+    <ng-template #guest>
+      <small class="text-warning">Invitado</small>
+    </ng-template>
+  </div>
+</div>

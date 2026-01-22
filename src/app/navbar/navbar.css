@@ -1,0 +1,85 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+
+.nav-pro {
+  background: linear-gradient(135deg, rgba(10,10,14,0.92), rgba(18,18,26,0.88)) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding: 0.7rem 0;
+}
+
+/* Links */
+.navbar-nav .nav-link {
+  border-radius: 999px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  color: rgba(255,255,255,0.85);
+}
+
+.navbar-nav .nav-link:hover {
+  background: rgba(42, 35, 151, 0.14);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+.navbar-nav .nav-link.active {
+  background: #1f07ac;
+  color: #f3efef;
+  box-shadow: 0 10px 18px rgba(252, 252, 252, 0.18);
+}
+
+/* Dropdown */
+.dropdown-pro {
+  border-radius: 14px;
+  padding: 0.5rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+}
+
+.dropdown-item {
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: rgba(42, 12, 175, 0.14);
+  padding-left: 1rem;
+}
+
+/* Search */
+.search {
+  width: min(220px, 42vw);
+  border-radius: 999px;
+  padding-left: 0.9rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.9);
+}
+
+.search::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+.search:focus {
+  border-color: #1f07ac;  
+  box-shadow: #1f07ac;
+}
+
+/* Botón pill */
+.btn-pill {
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+}
+
+/* Barra estado */
+.statusbar {
+  background: rgba(10,10,14,0.92);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 0.4rem 0;
+  color: rgba(255,255,255,0.8);
+}

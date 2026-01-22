@@ -1,0 +1,20 @@
+<div class="category-container card text-white bg-dark">
+  <div class="card-body p-2">
+
+    <h6 class="border-bottom pb-2 mb-2 text-uppercase">
+      Categorías
+    </h6>
+
+    <ul class="list-group list-group-flush">
+      <li
+        class="list-group-item list-group-item-action bg-dark text-white"
+        *ngFor="let category of categories"
+        (click)="selectCategory(category)"
+        [class.active]="category === selectedCategory"
+      >
+        {{ category }}
+      </li>
+    </ul>
+
+  </div>
+</div>
